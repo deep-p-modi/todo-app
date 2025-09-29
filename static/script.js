@@ -5,7 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const API_URL = '/todos/';
 
-    // Fetch todos from the backend
+    /**
+     * Fetches all To-Do items from the backend API and renders them.
+     */
     async function fetchTodos() {
         try {
             const response = await fetch(API_URL);
@@ -16,7 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Render todos in the list
+    /**
+     * Renders a list of To-Do items in the UI.
+     * @param {Array<Object>} todos - The list of To-Do items to render. Each item should have an id, title, and completed property.
+     */
     function renderTodos(todos) {
         todoList.innerHTML = '';
         todos.forEach(todo => {
@@ -62,7 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // API Functions
+    /**
+     * Creates a new To-Do item via the backend API.
+     * @param {Object} todo - The To-Do item to create. It should have an id, title, and completed property.
+     */
     async function createTodo(todo) {
         try {
             await fetch(API_URL, {
@@ -76,6 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    /**
+     * Updates an existing To-Do item via the backend API.
+     * @param {Object} todo - The To-Do item to update. It should have an id, title, and completed property.
+     */
     async function updateTodo(todo) {
         try {
             await fetch(`${API_URL}${todo.id}`, {
@@ -89,6 +101,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    /**
+     * Deletes a To-Do item via the backend API.
+     * @param {number} id - The ID of the To-Do item to delete.
+     */
     async function deleteTodo(id) {
         try {
             await fetch(`${API_URL}${id}`, {
