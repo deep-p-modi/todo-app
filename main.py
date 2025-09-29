@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 class ToDo(BaseModel):
@@ -41,3 +42,5 @@ def delete_todo(todo_id: int):
             del todos[i]
             return {"message": "ToDo deleted"}
     raise HTTPException(status_code=404, detail="ToDo not found")
+
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
